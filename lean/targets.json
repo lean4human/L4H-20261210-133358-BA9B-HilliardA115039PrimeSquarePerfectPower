@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133358-BA9B-HilliardA115039PrimeSquarePerfectPower",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every prime number $p$ there exist natural numbers $x,y,n$ with $n\\ge 2$ such that $x^2+p=y^n$.",
+          "title": "Hilliard’s OEIS A115039 conjecture on primes, squares, and perfect powers",
+          "value": "This existence claim ensures that the search defining the OEIS sequences A115038 and A115039 has a witness at every prime index."
+        },
+        "zh": {
+          "statement": "证明对每个素数 $p$，都存在自然数 $x,y,n$，满足 $n\\ge 2$ 且 $x^2+p=y^n$。",
+          "title": "希利亚德的 OEIS A115039 素数、平方数与完全幂猜想",
+          "value": "该存在性命题保证定义 OEIS 数列 A115038 和 A115039 时，每个索引对应的素数都存在所需表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Cino Hilliard"
+        ],
+        "locator": "A115039, COMMENTS, the sole paragraph beginning “Conjecture: There will always be an x,y,n”. The sequence title supplies the perfect-power context.",
+        "path": "README.md",
+        "prior_credit": "Cino Hilliard is credited on A115039. The TrureTuring team’s cited Lean declaration proves the existence claim for every prime, including 2.",
+        "revision": "301ac9f83e84e1580a4f60b44378d313463639c1",
+        "sha256": "32ade0ca1395f29b143b7c49514b6a532785746c4f82e2dde35368faa9c520d6"
+      },
+      "state": "preparing",
+      "target_digest": "5684fa3ab6de3974c7e6429897ff0d66245466d34df2dcb3a4722de44c66cbd8"
+    }
+  }
 }
