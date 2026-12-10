@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal range includes the prime 2. The OEIS example at line 257 gives the cube representation for that prime.",
+      "clause": "prime-quantifier",
+      "conclusion": "For each p satisfying Nat.Prime, the implication returns natural witnesses satisfying the bounded power equation.",
+      "definitions": "The frozen assumption treats p as a natural number and uses primality in its usual sense, expressed by Mathlib Nat.Prime.",
+      "dependencies": "The frozen target imports Mathlib.Data.Nat.Prime.Basic for natural-number primality and uses the ordinary universal quantifier.",
+      "hypotheses": "The single premise Nat.Prime p is applied to each natural number p and then supplies the antecedent for the witness claim.",
+      "nonvacuity": "The predicate Nat.Prime has instances in the stated domain. The source explicitly takes p = 2 as its first prime.",
+      "quantifiers": "The phrase “for every prime number” places the universal quantifier on p outside the existential quantifiers for x, y and n.",
+      "scope_and_credit": "Hilliard’s A115039 COMMENTS give the conjecture for all primes. The A115039 AUTHOR line credits Cino Hilliard on 26 February 2006.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime p is at least 2, so the equation forces y ≥ 2 and the exponent bound forces n ≥ 2. The case x = 0 would express a prime as a perfect power.",
+      "clause": "natural-witnesses",
+      "conclusion": "For each prime input there must be a triple of naturals supplying the square base, the perfect-power base and its exponent.",
+      "definitions": "The frozen README explicitly takes all four variables in ℕ = {0,1,2,…}. Lean uses the same Nat type for all four binders.",
+      "dependencies": "Lean Nat supplies the zero-inclusive natural-number domain, and existential binders record the three witness roles explicitly.",
+      "hypotheses": "The equation and exponent bound constrain the chosen witnesses. The prime premise applies to p alone.",
+      "nonvacuity": "The witness domain includes the triple (5, 3, 3) displayed by the source example for the prime 2.",
+      "quantifiers": "The existential binders for x, y and n are in the scope of the universal prime p and its prime premise, so the witnesses may depend on p.",
+      "scope_and_credit": "This clause registers Hilliard’s per-prime existence claim. The sequence definition separately selects the least x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint n = 2 admits squares, as stated in the frozen assumptions and reflected by the source sequence values.",
+      "clause": "exponent-bound",
+      "conclusion": "The witness n must obey 2 ≤ n, which is exactly the frozen display n ≥ 2 with the arguments of the order relation reversed.",
+      "definitions": "The perfect-power context uses exponent at least two. The source MAPLE listing accepts when the exponent test d > 1 succeeds.",
+      "dependencies": "The bound uses the standard order on Nat. Its mathematical interpretation is anchored in the OEIS perfect-power context.",
+      "hypotheses": "The quantifier domain sees n as a natural number. The conjunct 2 ≤ n is a condition on the selected witness.",
+      "nonvacuity": "The stated range contains both its lower endpoint 2 and the exponent 3 in the original example for the prime 2.",
+      "quantifiers": "The exponent n is chosen existentially for each prime and must satisfy the bound in the same conjunction as the equation.",
+      "scope_and_credit": "The exponent bound spells out the perfect-power convention in Hilliard’s conjecture. The greatest exponent belongs to the sequence definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original example for p = 2 supplies exactly x = 5, y = 3, n = 3 and illustrates the same equality.",
+      "clause": "power-equation",
+      "conclusion": "The required equality adds p to x squared on the left and has y to the nth power on the right, as in the OEIS COMMENTS.",
+      "definitions": "Both powers are natural-number powers. The square is x raised to 2 and the right-hand side raises y to the chosen exponent n.",
+      "dependencies": "The equality uses ordinary Nat addition and exponentiation with a natural exponent, together with core propositional conjunction.",
+      "hypotheses": "The equation is required for the same prime p and the same witnesses x, y and n for which the exponent bound holds.",
+      "nonvacuity": "The OEIS example supplies a concrete instance of the exact equation and meets the exponent bound in the same witness triple.",
+      "quantifiers": "The power equation is under the three existential binders and is joined by conjunction to the bound on the same n.",
+      "scope_and_credit": "Cino Hilliard’s COMMENTS supply the equality. The fixed TrureTuring declaration establishes the full conjecture at the recorded revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f63fcd2fe996ee92df31d1c0cf0a5f29c461117a7bb8d32d44e53e2653fc2bea",
+  "repository": "lean4human/L4H-20261210-133358-BA9B-HilliardA115039PrimeSquarePerfectPower",
+  "reviewer_operation": "site-review-w5V1OITz8bpWdCfaBtUuYjLoNeqFcYQKjWoVecPbSNg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A115039 COMMENTS contains one conjecture, asking for a square plus each prime to be a perfect power. Its title, example and MAPLE exponent test fix the context for n ≥ 2 and include the prime 2. The frozen README states the universal prime input, the natural witness domains, the exponent bound and the equality, all of which occur in Target.lean. The least square base, greatest exponent and associated perfect-power base are sequence definitions.",
+  "source_digest": "32ade0ca1395f29b143b7c49514b6a532785746c4f82e2dde35368faa9c520d6",
+  "target_id": "proposition"
+}
