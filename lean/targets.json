@@ -24,6 +24,30 @@
           "value": "该存在性命题保证定义 OEIS 数列 A115038 和 A115039 时，每个索引对应的素数都存在所需表示。"
         }
       },
+      "review": {
+        "boundary_cases": "The claim includes p = 2, illustrated by x = 5, y = 3 and n = 3 in A115039. The endpoint n = 2 is allowed as a square power.",
+        "correspondence": {
+          "conclusion": "For each such p, there exist x, y and n in ℕ with the two simultaneous conditions 2 ≤ n and x ^ 2 + p = y ^ n.",
+          "correspondence": "The COMMENTS phrase “for all primes p” supplies the outer quantifier. The sequence context and exponent test supply the exponent bound, and the displayed equality agrees term by term.",
+          "definitions": "The variables are natural numbers. A perfect-power witness is y to a natural exponent of at least two, so square powers are admitted.",
+          "hypotheses": "The input p has type ℕ and satisfies Nat.Prime p. The exponent bound is imposed on the witnesses in the conclusion.",
+          "reviewer": "site-review-w5V1OITz8bpWdCfaBtUuYjLoNeqFcYQKjWoVecPbSNg",
+          "scope": "The registered claim is the conjecture shared with A115038 in the fixed archive. Minimum x, maximum exponent and the corresponding base are sequence definitions.",
+          "source_statement": "Cino Hilliard’s conjecture is the sole COMMENTS paragraph of OEIS A115039, on lines 197–200 of the saved source."
+        },
+        "dependencies": "The target uses Mathlib.Data.Nat.Prime.Basic and the standard natural-number operations. The pinned TrureTuring module is imported in Solution.lean.",
+        "domains": "Lean Nat is zero-inclusive. A prime is at least two, which forces y ≥ 2 in any representation. If x were zero, p would itself be a power of exponent at least two, contradicting primality.",
+        "evidence": {
+          "audit_sha256": "4cc3c42d488f04585720ae22935370291a8f56cf75f15089c409d257a67ff44a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f63fcd2fe996ee92df31d1c0cf0a5f29c461117a7bb8d32d44e53e2653fc2bea"
+        },
+        "nonvacuity": "The prime 2 satisfies the input premise, and its source example supplies a natural witness triple with the required bound and equality.",
+        "preparer": "site-publication-301ac9f83e84e1580a4f60b44378d313463639c1",
+        "reviewer": "site-review-w5V1OITz8bpWdCfaBtUuYjLoNeqFcYQKjWoVecPbSNg",
+        "source_sha256": "32ade0ca1395f29b143b7c49514b6a532785746c4f82e2dde35368faa9c520d6",
+        "target_digest": "5684fa3ab6de3974c7e6429897ff0d66245466d34df2dcb3a4722de44c66cbd8"
+      },
       "source": {
         "authors": [
           "Cino Hilliard"
@@ -34,7 +58,7 @@
         "revision": "301ac9f83e84e1580a4f60b44378d313463639c1",
         "sha256": "32ade0ca1395f29b143b7c49514b6a532785746c4f82e2dde35368faa9c520d6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5684fa3ab6de3974c7e6429897ff0d66245466d34df2dcb3a4722de44c66cbd8"
     }
   }
